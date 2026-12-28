@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DERIV VISION | Trading Intelligence</title>
+<style>
+:root {
+  --bg:#0a101c; --panel:#111c2d; --panel2:#17243a;
+  --line:#26364d; --text:#edf4ff; --muted:#91a2ba;
+  --green:#35d6a0; --blue:#59a9ff; --red:#ff687b;
+}
+* {box-sizing:border-box}
+body {margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,Arial,sans-serif}
+.layout {display:flex;min-height:100vh}
+.sidebar {width:235px;background:#0d1727;border-right:1px solid var(--line);
+  padding:25px 17px;flex-shrink:0}
+.brand {font-size:22px;font-weight:800;letter-spacing:1px}
+.brand span {color:var(--green)}
+.subbrand {font-size:10px;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.menu-title {font-size:10px;color:var(--muted);margin:35px 10px 12px;
+  letter-spacing:1.5px}
+.nav a {display:block;color:var(--muted);text-decoration:none;
+  padding:12px 13px;border-radius:9px;margin:5px 0;font-size:13px}
+.nav a:hover,.nav a.active {background:#1a2c43;color:var(--green)}
+.main {flex:1;min-width:0;padding:28px;max-width:1600px;margin:auto;width:100%}
+.top {display:flex;justify-content:space-between;align-items:center;
+  gap:15px;margin-bottom:27px;flex-wrap:wrap}
+h1 {font-size:25px;margin:0}
+.subtitle {color:var(--muted);font-size:13px;margin-top:7px}
+.status {border:1px solid var(--line);padding:10px 14px;border-radius:30px;
+  font-size:12px;color:var(--muted)}
+.dot {display:inline-block;width:8px;height:8px;background:var(--red);
+  border-radius:50%;margin-right:7px}
+.grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.card {background:var(--panel);border:1px solid var(--line);
+  border-radius:14px;padding:19px;min-width:0}
+.metric-label {font-size:12px;color:var(--muted)}
+.metric {font-size:26px;font-weight:750;margin-top:12px}
+.metric-note {font-size:11px;color:var(--muted);margin-top:7px}
+.green {color:var(--green)} .blue {color:var(--blue)}
+.red {color:var(--red)}
+.section {margin-top:22px}
+.section-head {display:flex;justify-content:space-between;align-items:center;
+  gap:12px;margin-bottom:13px;flex-wrap:wrap}
+h2 {font-size:16px;margin:0}
+.tag {font-size:10px;color:var(--muted);background:var(--panel2);
+  padding:7px 10px;border-radius:20px}
+.two {display:grid;grid-template-columns:minmax(0,1.65fr) minmax(250px,1fr);
+  gap:15px}
+.chart {height:265px;position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#111e31,#101a2a);
+  border-radius:10px;border:1px solid var(--line);
+  display:flex;align-items:center;justify-content:center}
+.chart svg {position:absolute;width:100%;height:100%;inset:0}
+.chart-message {z-index:1;text-align:center;background:#101a2add;
+  padding:15px 20px;border-radius:10px}
+.chart-message strong {display:block;color:var(--blue);font-size:14px}
+.chart-message small {color:var(--muted);font-size:11px}
+.signal-box {display:flex;flex-direction:column;justify-content:center;
+  min-height:265px;text-align:center}
+.signal {font-size:32px;font-weight:800;margin:20px 0 8px}
+.signal-help {font-size:12px;color:var(--muted);line-height:1.6}
+table {width:100%;border-collapse:collapse;min-width:650px}
+th,td {padding:13px 12px;text-align:left;border-bottom:1px solid var(--line);
+  font-size:12px;white-space:nowrap}
+th {color:var(--muted);font-weight:600}
+td {color:var(--text)}
+.table-wrap {overflow-x:auto}
+.pill {padding:5px 8px;border-radius:6px;font-size:10px;
+  background:#1a2b40;color:var(--muted)}
+.footer {color:var(--muted);font-size:11px;margin-top:28px;
+  text-align:center;padding:15px}
+.info-grid {display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.info p {font-size:12px;color:var(--muted);line-height:1.6}
+button {background:#1a2c43;color:var(--green);border:1px solid var(--line);
+  border-radius:8px;padding:9px 13px;cursor:pointer}
+@media(max-width:950px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .two {grid-template-columns:1fr}
+}
+@media(max-width:650px) {
+  .layout {display:block}
+  .sidebar {width:100%;padding:15px}
+  .menu-title {display:none}
+  .nav {display:flex;overflow-x:auto;gap:5px;margin-top:15px}
+  .nav a {white-space:nowrap;margin:0;padding:10px}
+  .main {padding:18px 13px}
+  .grid {gap:9px}
+  .card {padding:14px}
+  .metric {font-size:21px}
+  h1 {font-size:21px}
+  .info-grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside class="sidebar">
+  <div class="brand">DERIV <span>VISION</span></div>
+  <div class="subbrand">TRADING INTELLIGENCE</div>
+  <div class="menu-title">MENÚ PRINCIPAL</div>
+  <nav class="nav">
+    <a class="active" href="#inicio">⌂ Inicio</a>
+    <a href="#mercado">◈ Mercado</a>
+    <a href="#senales">↗ Señales</a>
+    <a href="#historial">▤ Historial</a>
+    <a href="#sistema">⚙ Sistema</a>
+  </nav>
+</aside>
+
+<main class="main">
+  <header class="top" id="inicio">
+    <div>
+      <h1>Panel de control</h1>
+      <div class="subtitle">Centro de análisis · Volatility 10 (1s)</div>
+    </div>
+    <div class="status"><span class="dot"></span> SIN CONEXIÓN AL MOTOR</div>
+  </header>
+
+  <section class="grid">
+    <div class="card">
+      <div class="metric-label">Índice seleccionado</div>
+      <div class="metric blue">1HZ10V</div>
+      <div class="metric-note">Volatility 10 (1s)</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Precio actual</div>
+      <div class="metric">---</div>
+      <div class="metric-note">Esperando conexión</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Señales históricas</div>
+      <div class="metric" id="total">0</div>
+      <div class="metric-note">Registros recuperados</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Modo de funcionamiento</div>
+      <div class="metric green">OBSERVACIÓN</div>
+      <div class="metric-note">Sin operaciones automáticas</div>
+    </div>
+  </section>
+
+  <section class="section two" id="mercado">
+    <div class="card">
+      <div class="section-head">
+        <h2>Gráfico del mercado</h2>
+        <span class="tag">1HZ10V · TICKS</span>
+      </div>
+      <div class="chart">
+        <svg viewBox="0 0 800 265" preserveAspectRatio="none">
+          <g stroke="#26364d" stroke-width="1">
+            <path d="M0 45 H800 M0 90 H800 M0 135 H800 M0 180 H800 M0 225 H800"/>
+            <path d="M100 0 V265 M200 0 V265 M300 0 V265 M400 0 V265 M500 0 V265 M600 0 V265 M700 0 V265"/>
+          </g>
+        </svg>
+        <div class="chart-message">
+          <strong>ESPERANDO DATOS DEL MOTOR</strong>
+          <small>El gráfico aparecerá al conectar Deriv.</small>
+        </div>
+      </div>
+    </div>
+    <div class="card signal-box" id="senales">
+      <div class="metric-label">Última señal detectada</div>
+      <div class="signal">---</div>
+      <div class="signal-help">Todavía no hay señales en vivo.<br>
+      El motor de análisis está pendiente de conexión.</div>
+      <div style="margin-top:20px"><span class="tag">SIN SEÑAL ACTIVA</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="historial">
+    <div class="section-head">
+      <h2>Historial de señales recuperadas</h2>
+      <span class="tag">MODO OBSERVACIÓN</span>
+    </div>
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>N.º</th><th>Señal</th><th>Entrada</th>
+            <th>CALL</th><th>PUT</th><th>Movimiento</th>
+          </tr>
+        </thead>
+        <tbody id="history"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section" id="sistema">
+    <div class="section-head"><h2>Estado del sistema</h2></div>
+    <div class="info-grid">
+      <div class="card info">
+        <h2>Conexión Deriv</h2>
+        <p>Desconectada. Se conectará cuando integremos el motor.</p>
+      </div>
+      <div class="card info">
+        <h2>Motor de análisis</h2>
+        <p>Pendiente de integración. No genera señales todavía.</p>
+      </div>
+      <div class="card info">
+        <h2>Historial</h2>
+        <p>Archivo maestro cargado desde Google Drive.</p>
+      </div>
+    </div>
+  </section>
+  <div class="footer">DERIV VISION · PANEL DE OBSERVACIÓN · VERSIÓN INICIAL</div>
+</main>
+</div>
+
+<script>
+const senales = [{"numero": 1, "senal": "PUT", "entrada": 9880.86, "call": "ACIERTO", "put": "FALLO", "movimiento": 0.09}, {"numero": 2, "senal": "CALL", "entrada": 9883.47, "call": "ACIERTO", "put": "FALLO", "movimiento": 0.03}, {"numero": 3, "senal": "PUT", "entrada": 9885.2, "call": "FALLO", "put": "ACIERTO", "movimiento": -0.28}, {"numero": 4, "senal": "PUT", "entrada": 9885.77, "call": "FALLO", "put": "ACIERTO", "movimiento": -0.36}];
+document.getElementById('total').textContent = senales.length;
+const tabla = document.getElementById('history');
+
+if (senales.length === 0) {
+  tabla.innerHTML = '<tr><td colspan="6">No hay registros todavía.</td></tr>';
+} else {
+  tabla.innerHTML = senales.map((s, i) => `
+    <tr>
+      <td>${s.numero ?? i + 1}</td>
+      <td><span class="pill">${s.senal ?? '-'}</span></td>
+      <td>${s.entrada ?? '-'}</td>
+      <td>${s.call ?? '-'}</td>
+      <td>${s.put ?? '-'}</td>
+      <td>${s.movimiento ?? '-'}</td>
+    </tr>
+  `).join('');
+}
+</script>
+</body>
+</html>
